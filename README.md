@@ -9,6 +9,28 @@ The user documentation, focusing on how to use GVSOC, is available [here](https:
 
 The developer documentation, focusing on how to develop models or extend GVSOC is available [here] (https://gvsoc-developer.readthedocs.io/en/latest/).
 
+## Optional thermal co-simulation
+
+Targets with one `ThermalModel` can exchange power and temperature with an
+external solver during a standalone run. External simulation is off by
+default. Ordinary builds and runs need no solver or plugin.
+
+Install a `gvsoc.thermal` plugin in the launcher's Python environment.
+Set `PLUGIN` to its registered name and `CONFIG` to its configuration file.
+The second command below enables power modeling and thermal feedback.
+
+```bash
+gvsoc --target="$TARGET" --binary="$ELF" --work-dir=work/off run
+gvsoc --target="$TARGET" --binary="$ELF" --work-dir=work/on \
+    --thermal="$PLUGIN" --thermal-config="$CONFIG" --thermal-interval-ps=100000000 run
+```
+
+The optional `3dice` plugin in `engine/plugins/3dice` connects to a
+separately built EPFL 3D-ICE 4.0 solver. Its README includes installation
+steps and a two-memory example using `core/tests/power/thermal`.
+Each chip can provide its own mapping, floorplan and stack. See
+`engine/docs/user_manual/thermal.rst` to add another solver.
+
 ## GVSoC Tutorial
 
 If you want to learn more about GVSoC, get started through the tutorial available [here](https://gvsoc-developer.readthedocs.io/en/latest/tutorials.html). This tutorial provides hands-on practice on building systems on GVSoC and extracting the performance results.
