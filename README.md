@@ -11,21 +11,24 @@ The developer documentation, focusing on how to develop models or extend GVSOC i
 
 ## Optional thermal co-simulation
 
-External thermal simulation is off by default. Targets with one
-`ThermalModel` can use an installed `gvsoc.thermal` plugin on a standalone
-run. Both commands below use the same installed GVSoC and workload.
+Targets with one `ThermalModel` can exchange power and temperature with an
+external solver during a standalone run. External simulation is off by
+default. Ordinary builds and runs need no solver or plugin.
+
+Install a `gvsoc.thermal` plugin in the launcher's Python environment.
+Set `PLUGIN` to its registered name and `CONFIG` to its configuration file.
+The second command below enables power modeling and thermal feedback.
 
 ```bash
 gvsoc --target="$TARGET" --binary="$ELF" --work-dir=work/off run
 gvsoc --target="$TARGET" --binary="$ELF" --work-dir=work/on \
-    --thermal=3dice --thermal-config="$CONFIG" --thermal-interval-ps=100000000 run
+    --thermal="$PLUGIN" --thermal-config="$CONFIG" --thermal-interval-ps=100000000 run
 ```
 
-The second command enables power modeling and requires the separately
-installed [3D-ICE plugin](https://github.com/husterZC/SoftHier-3D-ICE).
-See the [launcher and hook interface](engine/docs/user_manual/thermal.rst)
-and [SoftHier target setup](pulp/pulp/chips/soft_hier_old/power_models/README.md).
-Ordinary builds and runs need no external thermal software.
+For example, a 3D-ICE plugin can map the target's power domains to its
+floorplan. Each chip supplies its own mapping. See the
+[launcher and hook interface](engine/docs/user_manual/thermal.rst) and the
+[two-memory test target](core/tests/power/thermal) for a minimal example.
 
 ## GVSoC Tutorial
 
