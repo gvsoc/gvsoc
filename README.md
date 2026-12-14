@@ -25,10 +25,11 @@ gvsoc --target="$TARGET" --binary="$ELF" --work-dir=work/on \
     --thermal="$PLUGIN" --thermal-config="$CONFIG" --thermal-interval-ps=100000000 run
 ```
 
-For example, a 3D-ICE plugin can map the target's power domains to its
-floorplan. Each chip supplies its own mapping. See the
-[launcher and hook interface](engine/docs/user_manual/thermal.rst) and the
-[two-memory test target](core/tests/power/thermal) for a minimal example.
+The optional `3dice` plugin in `engine/plugins/3dice` connects to a
+separately built EPFL 3D-ICE 4.0 solver. Its README includes installation
+steps and a two-memory example using `core/tests/power/thermal`.
+Each chip can provide its own mapping, floorplan and stack. See
+`engine/docs/user_manual/thermal.rst` to add another solver.
 
 ## GVSoC Tutorial
 
