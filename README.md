@@ -9,6 +9,24 @@ The user documentation, focusing on how to use GVSOC, is available [here](https:
 
 The developer documentation, focusing on how to develop models or extend GVSOC is available [here] (https://gvsoc-developer.readthedocs.io/en/latest/).
 
+## Optional thermal co-simulation
+
+External thermal simulation is off by default. Targets with one
+`ThermalModel` can use an installed `gvsoc.thermal` plugin on a standalone
+run. Both commands below use the same installed GVSoC and workload.
+
+```bash
+gvsoc --target="$TARGET" --binary="$ELF" --work-dir=work/off run
+gvsoc --target="$TARGET" --binary="$ELF" --work-dir=work/on \
+    --thermal=3dice --thermal-config="$CONFIG" --thermal-interval-ps=100000000 run
+```
+
+The second command enables power modeling and requires the separately
+installed [3D-ICE plugin](https://github.com/husterZC/SoftHier-3D-ICE).
+See the [launcher and hook interface](engine/docs/user_manual/thermal.rst)
+and [SoftHier target setup](pulp/pulp/chips/soft_hier_old/power_models/README.md).
+Ordinary builds and runs need no external thermal software.
+
 ## GVSoC Tutorial
 
 If you want to learn more about GVSoC, get started through the tutorial available [here](https://gvsoc-developer.readthedocs.io/en/latest/tutorials.html). This tutorial provides hands-on practice on building systems on GVSoC and extracting the performance results.
